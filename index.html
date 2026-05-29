@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adzy Restaurant | A Fusion of Flavors</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        amber: {
+                            500: '#D97706',
+                            600: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 font-sans text-stone-800 antialiased scroll-smooth">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" class="font-serif text-3xl font-bold tracking-wide text-stone-900">
+                ADZY<span class="text-amber-500">.</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="hover:text-amber-500 transition-colors">Home</a>
+                <a href="#menu" class="hover:text-amber-500 transition-colors">Our Menu</a>
+                <a href="#about" class="hover:text-amber-500 transition-colors">About Us</a>
+                <a href="#booking" class="hover:text-amber-500 transition-colors">Reservations</a>
+            </nav>
+
+            <a href="#booking" class="hidden md:inline-block bg-stone-900 text-white px-6 py-2.5 rounded-full hover:bg-amber-500 transition-all font-medium text-sm">
+                Book a Table
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center bg-stone-900 pt-20 overflow-hidden">
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+        <!-- Placeholder for background image -->
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1920&q=80" alt="Restaurant Interior" class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-pulse-slow">
+        
+        <div class="relative max-w-7xl mx-auto px-6 z-20 grid md:grid-cols-2 gap-12 items-center text-white w-full py-12">
+            <div class="space-y-6">
+                <span class="text-amber-500 tracking-widest font-semibold uppercase text-sm block">Welcome to Adzy</span>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight">
+                    Where Every Flavor Tells a Story
+                </h1>
+                <p class="text-stone-300 text-lg max-w-md">
+                    Experience a culinary journey crafted with fresh organic ingredients, modern presentation, and centuries-old culinary heritage.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#menu" class="bg-amber-500 text-white text-center px-8 py-4 rounded-full font-semibold hover:bg-amber-600 transition-all shadow-lg shadow-amber-500/20">
+                        Explore Menu
+                    </a>
+                    <a href="#booking" class="border-2 border-white text-white text-center px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-stone-900 transition-all">
+                        Book Table
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-xl mx-auto mb-16">
+            <span class="text-amber-500 font-semibold tracking-wider uppercase text-sm">Chef's Specials</span>
+            <h2 class="font-serif text-4xl font-bold text-stone-900 mt-2">Discover Our Menu</h2>
+            <div class="w-16 h-1 bg-amber-500 mx-auto mt-4 rounded"></div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex justify-center space-x-4 mb-12 flex-wrap gap-y-2">
+            <button onclick="filterMenu('all')" class="menu-tab-btn active bg-stone-900 text-white px-6 py-2 rounded-full text-sm font-medium transition-all shadow-md">All</button>
+            <button onclick="filterMenu('mains')" class="menu-tab-btn bg-white text-stone-600 hover:bg-stone-100 px-6 py-2 rounded-full text-sm font-medium transition-all">Mains</button>
+            <button onclick="filterMenu('desserts')" class="menu-tab-btn bg-white text-stone-600 hover:bg-stone-100 px-6 py-2 rounded-full text-sm font-medium transition-all">Desserts</button>
+            <button onclick="filterMenu('drinks')" class="menu-tab-btn bg-white text-stone-600 hover:bg-stone-100 px-6 py-2 rounded-full text-sm font-medium transition-all">Drinks</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-container">
+            <!-- Item 1 (Main) -->
+            <div class="menu-item bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100" data-category="mains">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Ribs" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif text-xl font-bold text-stone-900">Smoked Honey Glazed Ribs</h3>
+                        <span class="text-amber-500 font-bold">$28.50</span>
+                    </div>
+                    <p class="text-stone-500 text-sm">Slow-cooked prime beef ribs glazed with our signature wild honey BBQ rub, served with crisp slaw.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 (Main) -->
+            <div class="menu-item bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100" data-category="mains">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=600&q=80" alt="Platter" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif text-xl font-bold text-stone-900">Spiced Culinary Platter</h3>
+                        <span class="text-amber-500 font-bold">$34.00</span>
+                    </div>
+                    <p class="text-stone-500 text-sm">A masterclass dynamic platter combining vibrant local spices, perfectly charred protein, and vibrant sides.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 (Dessert) -->
+            <div class="menu-item bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100" data-category="desserts">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Cake" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif text-xl font-bold text-stone-900">Molten Lava Chocolate</h3>
+                        <span class="text-amber-500 font-bold">$12.00</span>
+                    </div>
+                    <p class="text-stone-500 text-sm">Rich dark chocolate cake with a creamy molten core, balanced perfectly with Madagascar vanilla bean gelato.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 (Drinks) -->
+            <div class="menu-item bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100" data-category="drinks">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Cocktail" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif text-xl font-bold text-stone-900">Signature Sunset Fizz</h3>
+                        <span class="text-amber-500 font-bold">$9.50</span>
+                    </div>
+                    <p class="text-stone-500 text-sm">Infused botanical blend with a bright splash of citrus, dynamic house syrup, and structural golden sparkle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-stone-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative grid grid-cols-2 gap-4">
+                <div class="space-y-4">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80" alt="Kitchen" class="rounded-2xl shadow-md w-full object-cover h-64">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=400&q=80" alt="Drinks preparation" class="rounded-2xl shadow-md w-full object-cover h-48">
+                </div>
+                <div class="space-y-4 pt-8">
+                    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=400&q=80" alt="Chef" class="rounded-2xl shadow-md w-full object-cover h-48">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80" alt="Dining Room" class="rounded-2xl shadow-md w-full object-cover h-64">
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <span class="text-amber-500 font-semibold uppercase tracking-wider text-sm">Our Philosophy</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold">Crafting Dynamic Culinary Experiences</h2>
+                <p class="text-stone-400 leading-relaxed">
+                    At Adzy, we view cooking as an art form. Every dish that leaves our kitchen is designed to strike a balance between premium texture, exquisite plating, and deep complex flavor profiles. 
+                </p>
+                <p class="text-stone-400 leading-relaxed">
+                    Whether you are gathering for an intimate date night, a large family celebration, or an elite business dinner, Adzy promises premium atmosphere paired with uncompromising quality.
+                </p>
+                <div class="pt-4 flex gap-8">
+                    <div>
+                        <span class="font-serif text-3xl font-bold text-amber-500 block">100%</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-400">Organic Sourced</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-3xl font-bold text-amber-500 block">Top 10</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-400">Regional Ranking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-24 max-w-4xl mx-auto px-6">
+        <div class="bg-white rounded-3xl shadow-xl border border-stone-100 overflow-hidden grid md:grid-cols-5">
+            
+            <div class="md:col-span-2 bg-stone-900 text-white p-8 md:p-12 flex flex-col justify-between relative">
+                <div class="space-y-6 z-20">
+                    <h3 class="font-serif text-3xl font-bold">Join Us Tonight</h3>
+                    <p class="text-stone-400 text-sm">Reservations are highly recommended to secure the best dining spots.</p>
+                    
+                    <div class="space-y-4 pt-4 text-sm">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-location-dot text-amber-500"></i>
+                            <span class="text-stone-300">24 Elite Culinary Way, Victoria Island</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-amber-500"></i>
+                            <span class="text-stone-300">+234 800 000 ADZY</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-amber-500"></i>
+                            <span class="text-stone-300">bookings@adzy.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-xs text-stone-500 pt-8 z-20">
+                    © 2026 Adzy Restaurant. All rights reserved.
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="reservation-form" onsubmit="handleReservation(event)" class="md:col-span-3 p-8 md:p-12 space-y-6">
+                <h4 class="text-xl font-bold text-stone-900">Book A Table</h4>
+                
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold uppercase text-stone-500">Your Name</label>
+                        <input type="text" required class="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold uppercase text-stone-500">Phone Number</label>
+                        <input type="tel" required class="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold uppercase text-stone-500">Guests</label>
+                        <select class="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                            <option>1 Person</option>
+                            <option selected>2 People</option>
+                            <option>4 People</option>
+                            <option>6+ People</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold uppercase text-stone-500">Date</label>
+                        <input type="date" required class="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold uppercase text-stone-500">Time</label>
+                        <select class="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                            <option>6:00 PM</option>
+                            <option>7:30 PM</option>
+                            <option>9:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-stone-900 text-white py-3.5 rounded-lg font-semibold hover:bg-amber-500 transition-all text-sm shadow-md">
+                    Confirm Reservation
+                </button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- JavaScript Functionality -->
+    <script>
+        // Menu filtering engine
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const buttons = document.querySelectorAll('.menu-tab-btn');
+            
+            // Highlight current active tab button
+            buttons.forEach(btn => {
+                if(btn.getAttribute('onclick').includes(category)) {
+                    btn.classList.add('bg-stone-900', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'text-stone-600', 'hover:bg-stone-100');
+                } else {
+                    btn.classList.remove('bg-stone-900', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-white', 'text-stone-600', 'hover:bg-stone-100');
+                }
+            });
+
+            // Handle transition grid items
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => item.style.opacity = '1', 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Handle Form Submission Mockup
+        function handleReservation(event) {
+            event.preventDefault();
+            alert('Thank you! Your reservation request at Adzy Restaurant has been simulated successfully. We look forward to hosting you!');
+            document.getElementById('reservation-form').reset();
+        }
+    </script>
+</body>
+                  </html>
+          
